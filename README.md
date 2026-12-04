@@ -1,4 +1,14 @@
-# cf450sr-2026-manual
+# cf450sr26-repair
+
+![Agent Skill](https://img.shields.io/badge/Agent_Skill-1.0.0-8A2BE2)
+![Standard](https://img.shields.io/badge/standard-agentskills.io-4B8BBE)
+![Python](https://img.shields.io/badge/python-3.8+-3776AB?logo=python&logoColor=white)
+![Dependencies](https://img.shields.io/badge/dependencies-none-success)
+![Pages](https://img.shields.io/badge/manual-203_pages-orange)
+[![License](https://img.shields.io/badge/license-MIT%20%2B%20image%20NOTICE-blue)](LICENSE)
+
+> **这是一个 Agent Skill。** 本仓库根目录就是技能根目录，入口是 [`SKILL.md`](SKILL.md)。
+> 安装方法见下方「快速开始」——把整个仓库目录放进助手的 skills 搜索路径即可，不需要构建、不需要安装依赖。
 
 春风 450SR 2026 款（型号 **CF400-16**，发动机 **272MQ**）维修手册技能 —— 给 AI 编码助手用的本地知识库。
 
@@ -29,7 +39,7 @@
 ### 1. 装进助手
 
 ```bash
-git clone https://github.com/sulele89757/cf450sr-2026-manual.git
+git clone https://github.com/sulele89757/cf450sr26-repair.git
 ```
 
 然后放到技能的搜索路径下：
@@ -37,13 +47,13 @@ git clone https://github.com/sulele89757/cf450sr-2026-manual.git
 ```powershell
 # DSH
 New-Item -ItemType Junction `
-  -Path "$env:USERPROFILE\.dsh\skills\cf450sr-2026-manual" `
-  -Target "<你 clone 的路径>\cf450sr-2026-manual"
+  -Path "$env:USERPROFILE\.dsh\skills\cf450sr26-repair" `
+  -Target "<你 clone 的路径>\cf450sr26-repair"
 
 # Claude Code
 New-Item -ItemType Junction `
-  -Path "$env:USERPROFILE\.claude\skills\cf450sr-2026-manual" `
-  -Target "<你 clone 的路径>\cf450sr-2026-manual"
+  -Path "$env:USERPROFILE\.claude\skills\cf450sr26-repair" `
+  -Target "<你 clone 的路径>\cf450sr26-repair"
 ```
 
 用 junction（目录联结）而不是复制，`git pull` 更新后立即生效，不用重新安装。
@@ -78,7 +88,7 @@ python scripts/sf.py grep 扭矩 2      # 在数据表里搜
 ## 目录结构
 
 ```
-cf450sr-2026-manual/
+cf450sr26-repair/
 ├─ SKILL.md              # 技能主文件：触发描述、回答流程、6 条铁律、快查表、主题索引、同义词映射、自测题
 ├─ datasheet.md          # 硬数据表（7 节 / 271 行，每行带页码出处）
 ├─ pages.md              # 逐页索引 + 章节跨度 + 关键词→页码
@@ -87,6 +97,7 @@ cf450sr-2026-manual/
 ├─ pages/                # 203 页整页扫描图 page-0001.webp … page-0203.webp
 ├─ CHANGELOG.md
 ├─ LICENSE
+├─ docs/selftest-answers.md   # 自测答案与判分要点
 └─ README.md             # 本文件
 ```
 
@@ -179,13 +190,36 @@ ECU 刷写、故障码明细表、四轮定位参数等手册未涉及的内容�
 9. 这台车有化油器吗？混合比怎么调？（考"不知道就说不知道"）
 10. 链条多久检查？铆接尺寸？
 
-答案见 `SKILL.md` 第 8 节。
+答案见 `SKILL.md` 第 8 节；判分要点（哪题必须并列两个值、哪题必须说"没有"）见 [`docs/selftest-answers.md`](docs/selftest-answers.md)。
+
+---
+
+## 作为 Agent Skill 的规范符合性
+
+本仓库遵循 [Agent Skills](https://agentskills.io) 开放标准，**根目录即技能根**：
+
+| 规范要求 | 本仓库 |
+|---|---|
+| 根目录有 `SKILL.md` | ✅ [`SKILL.md`](SKILL.md) |
+| `SKILL.md` 以 YAML frontmatter 开头，含 `name` + `description` | ✅ 首行即 `---`，description 写明触发场景（450SR / CF400-16 / 272MQ） |
+| frontmatter 仅用规范六字段 | ✅ `name` / `description` / `license` / `compatibility` / `metadata` / `allowed-tools` |
+| 支持文件放 `scripts/`、`references/`、`assets/` 等 | ✅ `scripts/sf.py`、`pages/`、`data/`、`docs/` |
+| 描述被截断上限 1536 字符 | ✅ 约 200 字符，把关键触发词放在最前 |
+| 无需构建、无需安装依赖 | ✅ 纯 Python 标准库 |
+
+兼容性：
+
+- **DSH**：放进 `~/.dsh/skills/`，会话内自动加载
+- **Claude Code**：放进 `~/.claude/skills/` 或项目 `.claude/skills/`，支持符号链接/junction
+- **其他遵循 agentskills.io 的助手**：只需读取 `SKILL.md` + 同目录资源即可
+
+> 若将来要发布到 claude.ai 或 Skills API，frontmatter 已收敛到规范六字段，可以直接用 `package_skill.py` 打包，不会因"Unexpected key(s)"报错。
 
 ---
 
 ## 许可与声明
 
-- **代码与整理数据**（`sf.py`、`datasheet.md`、`pages.md`、`SKILL.md`）：MIT，见 [LICENSE](LICENSE)。
+- **代码与整理数据**（`scripts/sf.py`、`datasheet.md`、`pages.md`、`SKILL.md`、`docs/`）：MIT，见 [LICENSE](LICENSE)。
 - **`pages/` 中的扫描图**：版权归春风摩托原作者所有，此处仅作个人维修参考，**不构成对原作品的授权**。请勿用于商业用途或再次分发。
 
 数据来自 CFMOTO 400-16（450SR 2026）维修手册扫描件。手册原图为唯一真值，本仓库对数据的整理**可能存在笔误**——涉及安全的关键数值（扭矩、间隙、油液规格）请以原图为准，用 `sf.py pageno <页码>` 可一键定位原图。

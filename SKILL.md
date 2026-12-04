@@ -1,10 +1,16 @@
 ---
 name: cf450sr26-repair
-description: 春风 450SR 2026 款（CF400-16，发动机 272MQ）维修手册技能。回答该车的保养周期、扭矩、油液、胎压、检修极限、电气针脚、故障定位与拆装步骤，并能按页调出 203 页原厂手册整页图（含裁切放大）。当用户提到 450SR、CF400-16、春风 450SR 2026、272MQ，或询问这台车的维修数据/怎么拆/多少扭力/多久保养时使用。
+description: 春风 450SR 2026 款（CF400-16，发动机 272MQ）维修手册技能。回答该车的保养周期、扭矩、油液、胎压、检修极限、电气针脚、故障定位与拆装步骤，并能按页调出 203 页原厂手册整页图。当用户提到 450SR、CF400-16、春风 450SR 2026、272MQ，或询问这台车的维修数据/怎么拆/多少扭力/多久保养时使用。
+license: MIT (code & curated data); manual scans © CFMOTO, personal reference only
+compatibility: Requires Python 3.8+ for scripts/sf.py (standard library only, no pip install). Works with DSH, Claude Code, or any agent reading Agent Skills layout.
+allowed-tools: Read Grep Glob Bash
 metadata:
   model: 春风 450SR 2026 款 / CF400-16 / 发动机 272MQ
   manual: CFMOTO 400-16 (450SR 2026) 维修手册，203 页去水印扫描
   language: zh-CN
+  version: 1.0.0
+  standard: agentskills.io
+  repository: https://github.com/sulele89757/cf450sr26-repair
 ---
 
 # 春风 450SR 2026 款（CF400-16）维修技能
