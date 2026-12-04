@@ -1,0 +1,36 @@
+MIT License
+
+Copyright (c) 2026 cf450sr26-repair contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+注意（NOTICE）：
+
+本许可证仅覆盖本项目作者原创的代码与整理数据，包括但不限于
+scripts/sf.py、datasheet.md、pages.md、data/pages.tsv、SKILL.md、README.md、
+CHANGELOG.md。
+
+pages/ 目录下的维修手册扫描图片版权归春风摩托（CFMOTO）及相关权利人所有，
+不属于本许可证的授权范围。这些图片仅供个人维修参考使用，
+不得用于商业目的或再次分发。
+
+维修操作涉及人身安全。本项目的整理数据可能存在笔误，
+涉及扭矩、间隙、油液规格等关键数值时，请以原厂手册图片为准。

@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.python-version
+
+# 临时输出
+*.tmp
+*.log
+Thumbs.db
+desktop.ini
+
+# 不要把本地绝对路径或私人配置提交上去
+.local/

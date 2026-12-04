@@ -1,0 +1,12 @@
+# 图片按二进制处理，不做行尾转换，也不计算文本 diff
+*.webp binary
+*.png  binary
+*.jpg  binary
+
+# 扫描图占仓库体积 99%，从 GitHub 语言统计中排除（不影响 clone）
+pages/*.webp linguist-vendored
+
+# Markdown / Python 统一 LF
+*.md   text eol=lf
+*.py   text eol=lf
+*.tsv  text eol=lf
