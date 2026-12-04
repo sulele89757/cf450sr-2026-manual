@@ -1,4 +1,4 @@
-# cf450sr26-repair
+# cf450sr-2026-manual
 
 ![Agent Skill](https://img.shields.io/badge/Agent_Skill-1.0.0-8A2BE2)
 ![Standard](https://img.shields.io/badge/standard-agentskills.io-4B8BBE)
@@ -39,7 +39,7 @@
 ### 1. 装进助手
 
 ```bash
-git clone https://github.com/sulele89757/cf450sr26-repair.git
+git clone https://github.com/sulele89757/cf450sr-2026-manual.git
 ```
 
 然后放到技能的搜索路径下：
@@ -47,13 +47,13 @@ git clone https://github.com/sulele89757/cf450sr26-repair.git
 ```powershell
 # DSH
 New-Item -ItemType Junction `
-  -Path "$env:USERPROFILE\.dsh\skills\cf450sr26-repair" `
-  -Target "<你 clone 的路径>\cf450sr26-repair"
+  -Path "$env:USERPROFILE\.dsh\skills\cf450sr-2026-manual" `
+  -Target "<你 clone 的路径>\cf450sr-2026-manual"
 
 # Claude Code
 New-Item -ItemType Junction `
-  -Path "$env:USERPROFILE\.claude\skills\cf450sr26-repair" `
-  -Target "<你 clone 的路径>\cf450sr26-repair"
+  -Path "$env:USERPROFILE\.claude\skills\cf450sr-2026-manual" `
+  -Target "<你 clone 的路径>\cf450sr-2026-manual"
 ```
 
 用 junction（目录联结）而不是复制，`git pull` 更新后立即生效，不用重新安装。
@@ -88,7 +88,7 @@ python scripts/sf.py grep 扭矩 2      # 在数据表里搜
 ## 目录结构
 
 ```
-cf450sr26-repair/
+cf450sr-2026-manual/
 ├─ SKILL.md              # 技能主文件：触发描述、回答流程、6 条铁律、快查表、主题索引、同义词映射、自测题
 ├─ datasheet.md          # 硬数据表（7 节 / 271 行，每行带页码出处）
 ├─ pages.md              # 逐页索引 + 章节跨度 + 关键词→页码

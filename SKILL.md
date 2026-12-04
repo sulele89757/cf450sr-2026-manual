@@ -1,5 +1,5 @@
 ---
-name: cf450sr26-repair
+name: cf450sr-2026-manual
 description: 春风 450SR 2026 款（CF400-16，发动机 272MQ）维修手册技能。回答该车的保养周期、扭矩、油液、胎压、检修极限、电气针脚、故障定位与拆装步骤，并能按页调出 203 页原厂手册整页图。当用户提到 450SR、CF400-16、春风 450SR 2026、272MQ，或询问这台车的维修数据/怎么拆/多少扭力/多久保养时使用。
 license: MIT (code & curated data); manual scans © CFMOTO, personal reference only
 compatibility: Requires Python 3.8+ for scripts/sf.py (standard library only, no pip install). Works with DSH, Claude Code, or any agent reading Agent Skills layout.
@@ -10,7 +10,7 @@ metadata:
   language: zh-CN
   version: 1.0.0
   standard: agentskills.io
-  repository: https://github.com/sulele89757/cf450sr26-repair
+  repository: https://github.com/sulele89757/cf450sr-2026-manual
 ---
 
 # 春风 450SR 2026 款（CF400-16）维修技能
@@ -20,7 +20,7 @@ metadata:
 所有路径相对本 SKILL.md 所在目录。**本技能零第三方依赖**：脚本只用 Python 标准库，不需要 pip 安装任何东西。
 
 ```
-cf450sr26-repair/
+cf450sr-2026-manual/
 ├─ SKILL.md           ← 本文件：流程、铁律、快查、索引、自测题
 ├─ datasheet.md       ← 硬数据表（每行带页码出处）
 ├─ pages.md           ← 逐页索引 + 章节跨度 + 关键词→页码
