@@ -1,4 +1,4 @@
-# cf450sr26-repair
+# cf450sr-2026-manual
 
 春风 450SR 2026 款（型号 **CF400-16**，发动机 **272MQ**）维修手册技能 —— 给 AI 编码助手用的本地知识库。
 
@@ -29,7 +29,7 @@
 ### 1. 装进助手
 
 ```bash
-git clone https://github.com/<your-name>/cf450sr26-repair.git
+git clone https://github.com/sulele89757/cf450sr-2026-manual.git
 ```
 
 然后放到技能的搜索路径下：
@@ -37,13 +37,13 @@ git clone https://github.com/<your-name>/cf450sr26-repair.git
 ```powershell
 # DSH
 New-Item -ItemType Junction `
-  -Path "$env:USERPROFILE\.dsh\skills\cf450sr26-repair" `
-  -Target "<你 clone 的路径>\cf450sr26-repair"
+  -Path "$env:USERPROFILE\.dsh\skills\cf450sr-2026-manual" `
+  -Target "<你 clone 的路径>\cf450sr-2026-manual"
 
 # Claude Code
 New-Item -ItemType Junction `
-  -Path "$env:USERPROFILE\.claude\skills\cf450sr26-repair" `
-  -Target "<你 clone 的路径>\cf450sr26-repair"
+  -Path "$env:USERPROFILE\.claude\skills\cf450sr-2026-manual" `
+  -Target "<你 clone 的路径>\cf450sr-2026-manual"
 ```
 
 用 junction（目录联结）而不是复制，`git pull` 更新后立即生效，不用重新安装。
@@ -78,7 +78,7 @@ python scripts/sf.py grep 扭矩 2      # 在数据表里搜
 ## 目录结构
 
 ```
-cf450sr26-repair/
+cf450sr-2026-manual/
 ├─ SKILL.md              # 技能主文件：触发描述、回答流程、6 条铁律、快查表、主题索引、同义词映射、自测题
 ├─ datasheet.md          # 硬数据表（7 节 / 271 行，每行带页码出处）
 ├─ pages.md              # 逐页索引 + 章节跨度 + 关键词→页码
@@ -188,7 +188,7 @@ ECU 刷写、故障码明细表、四轮定位参数等手册未涉及的内容�
 - **代码与整理数据**（`sf.py`、`datasheet.md`、`pages.md`、`SKILL.md`）：MIT，见 [LICENSE](LICENSE)。
 - **`pages/` 中的扫描图**：版权归春风摩托原作者所有，此处仅作个人维修参考，**不构成对原作品的授权**。请勿用于商业用途或再次分发。
 
-数据来自 CFMOTO 400-16（450SR 2026）维修手册扫描件，由 [motola-download](https://github.com/) 项目下载并经 watermarkremover.io 去水印。手册原图为唯一真值，本仓库对数据的整理**可能存在笔误**——涉及安全的关键数值（扭矩、间隙、油液规格）请以原图为准，用 `sf.py pageno <页码>` 可一键定位原图。
+数据来自 CFMOTO 400-16（450SR 2026）维修手册扫描件。手册原图为唯一真值，本仓库对数据的整理**可能存在笔误**——涉及安全的关键数值（扭矩、间隙、油液规格）请以原图为准，用 `sf.py pageno <页码>` 可一键定位原图。
 
 ---
 
