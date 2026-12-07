@@ -10,7 +10,7 @@
 
 > **这是一个 Agent Skill。** 本仓库根目录就是技能根目录，入口是 [`SKILL.md`](SKILL.md)。
 > 安装方法见下方「快速开始」——把整个仓库目录放进助手的 skills 搜索路径即可，不需要构建、不需要安装依赖。
-> **数据来自两本官方手册**：203 页维修手册扫描（本仓库）+ 随车《使用说明书》，两者 14 处数值不一致全部并列收录。
+> **数据来自两本官方手册**：203 页维修手册扫描（`pages/`）+ 随车《使用说明书》全文 PDF（[`docs/usermanual-450sr-2026.pdf`](docs/usermanual-450sr-2026.pdf)），两者 14 处数值不一致全部并列收录。
 
 春风 450SR 2026 款（型号 **CF400-16**，发动机 **272MQ**）维修手册技能 —— 给 AI 编码助手用的本地知识库。
 
@@ -97,6 +97,8 @@ cf450sr-2026-manual/
 ├─ data/pages.tsv        # 机读索引（扫描序号 / 印刷页码 / 文件 / 小节标题）
 ├─ scripts/sf.py         # 查页工具，纯标准库
 ├─ pages/                # 203 页整页扫描图 page-0001.webp … page-0203.webp
+├─ docs/usermanual-450sr-2026.pdf  # 随车《使用说明书》全文（157 页，含文本层，可抽取检索）
+├─ docs/usermanual-index.md        # 用户手册页码索引（印刷页 vs PDF 页换算）
 ├─ CHANGELOG.md
 ├─ LICENSE
 ├─ docs/selftest-answers.md   # 自测答案与判分要点
@@ -144,6 +146,8 @@ cf450sr-2026-manual/
 | 火花塞周期 | 10000 km 更换 | 10000 km 检查 / 20000 km 更换 | 按 MH 更稳妥 |
 | 后减震弹簧可调 | 最硬 165 / 最软 177 mm | 最硬 163 / 最软 175 mm | 出厂 170 mm 两源一致 |
 | 链条松紧度 | **第 4 章未给数值** | 25~35 mm | UM 是唯一来源，高频问题 |
+
+> 完整 PDF 在 [`docs/usermanual-450sr-2026.pdf`](docs/usermanual-450sr-2026.pdf)，页码索引见 [`docs/usermanual-index.md`](docs/usermanual-index.md)。文中 `UM pNN` 用**印刷页码**，阅读器页码 = 印刷页码 + 2。
 
 ### 2. 同一本手册内部的多值项也并列
 
@@ -238,8 +242,9 @@ ECU 刷写、故障码明细表、四轮定位参数等手册未涉及的内容�
 
 ## 许可与声明
 
-- **代码与整理数据**（`scripts/sf.py`、`datasheet.md`、`pages.md`、`SKILL.md`、`docs/`）：MIT，见 [LICENSE](LICENSE)。
+- **代码与整理数据**（`scripts/sf.py`、`datasheet.md`、`pages.md`、`SKILL.md`、`docs/*.md`）：MIT，见 [LICENSE](LICENSE)。
 - **`pages/` 中的扫描图**：版权归春风摩托原作者所有，此处仅作个人维修参考，**不构成对原作品的授权**。请勿用于商业用途或再次分发。
+- **`docs/usermanual-450sr-2026.pdf`**：随车《使用说明书》，属公开随车文档，随本仓库一同保存以便检索；版权同样归 CFMOTO 所有，仅作个人参考，不得商用或再分发。
 
 数据来自 CFMOTO 400-16（450SR 2026）维修手册扫描件。手册原图为唯一真值，本仓库对数据的整理**可能存在笔误**——涉及安全的关键数值（扭矩、间隙、油液规格）请以原图为准，用 `sf.py pageno <页码>` 可一键定位原图。
 
